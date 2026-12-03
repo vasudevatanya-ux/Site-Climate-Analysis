@@ -1,0 +1,7 @@
+.next/
+node_modules/
+*.log
+tsconfig.tsbuildinfo
+.env*
+recording-video/
+public/data/Brownfield_Register.gpkg
