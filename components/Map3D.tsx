@@ -23,6 +23,19 @@ import {
 
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
+const BASE_MAP_STYLE = {
+  version: 8 as const,
+  sources: {
+    carto: {
+      type: 'raster' as const,
+      tiles: ['https://{a-c}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'],
+      tileSize: 256,
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    },
+  },
+  layers: [{ id: 'carto-basemap', type: 'raster' as const, source: 'carto' }],
+}
+
 interface Map3DProps {
   data: BrownfieldCollection
   thamesLine: ThamesLine | null
@@ -53,7 +66,9 @@ export default function Map3D({ data, thamesLine, selectedSiteId, onSelectSite, 
     if (!containerRef.current || mapRef.current) return
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: 'https://tiles.openfreemap.org/styles/bright',
+      // Keep the basemap inline so the app can render its own data even when the
+      // optional remote vector style is unavailable or slow to respond.
+      style: BASE_MAP_STYLE,
       center: [-0.1278, 51.5074],
       zoom: 12,
       pitch: 52,
