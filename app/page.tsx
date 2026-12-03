@@ -20,7 +20,7 @@ import {
   type SiteOpennessAnalysis,
 } from '@/lib/analysis'
 
-const MapView = dynamic(() => import('@/components/Map3D'), {
+const MapView = dynamic(() => import('@/components/Map'), {
   ssr: false,
   loading: () => <Loader label="Loading map…" />,
 })
